@@ -1,0 +1,35 @@
+# ── SECRETS — NEVER COMMIT ──
+.env
+.env.*
+.streamlit/secrets.toml
+.streamlit/secrets.*
+
+# ── PYTHON ──
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# ── VIRTUAL ENVIRONMENT ──
+.venv/
+venv/
+env/
+
+# ── CHROMA / VECTOR STORE ──
+chroma_db/
+*.sqlite3
+
+# ── IDE ──
+.vscode/
+.idea/
+*.swp
+
+# ── OS ──
+.DS_Store
+Thumbs.db
+
+# ── TEMP ──
+*.tmp
+temp/
+tmp/
