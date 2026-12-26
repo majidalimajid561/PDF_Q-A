@@ -26,7 +26,22 @@ def get_embeddings():
 
 @st.cache_resource
 def get_llm():
-        return ChatGroq(model="openai/gpt-oss-120b", temperature=0)
+    # read the key: .env first (local), then st.secrets (cloud)
+    api_key = os.getenv("GROQ_API_KEY") or st.secrets.get("GROQ_API_KEY")
+
+    if not api_key:
+        st.error(
+            "⚠️ GROQ_API_KEY is missing.\n\n"
+            "• Local: add `GROQ_API_KEY=gsk_...` to your `.env` file\n"
+            "• Streamlit Cloud: add it in Settings → Secrets"
+        )
+        st.stop()
+
+    return ChatGroq(
+        model="openai/gpt-oss-120b",   # Groq's current free chat model
+        temperature=0,
+        api_key=api_key,               # ← the key is passed here
+    )
 
 # ═══════════════════════════════════════════
 # SIDEBAR — document upload + indexing
@@ -36,7 +51,7 @@ with st.sidebar:
 
     uploaded = st.file_uploader("Upload a PDF", type=["pdf"])
 
-    if uploaded and st.button("Store PDF", type="primary"):
+    if uploaded and st.button("Index PDF", type="primary"):
 
         with st.spinner("Loading + splitting + embedding..."):
             with tempfile.NamedTemporaryFile(delete=False, suffix=".pdf") as tmp:
